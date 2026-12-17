@@ -1,0 +1,73 @@
+doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2457d6">
+<title>Study Ayush Yadav</title>
+<style>
+:root{--blue:#2457d6;--ink:#17233b;--muted:#64748b;--bg:#f3f6fc;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#2457d6,#683fd1);color:white;padding:25px 18px 28px;border-radius:0 0 25px 25px}
+header h1{margin:0;font-size:25px}header p{margin:7px 0 0;opacity:.9;font-size:14px}
+main{max-width:760px;margin:auto;padding:16px 14px 36px}
+.welcome{background:white;border-radius:16px;padding:16px;margin-top:-8px;box-shadow:0 5px 18px #1c326014}
+h2{font-size:19px;margin:22px 2px 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile{border:0;background:var(--card);border-radius:16px;padding:17px 13px;text-align:left;box-shadow:0 3px 12px #1c326010;color:var(--ink);font:inherit;cursor:pointer;min-height:112px}
+.tile .emoji{font-size:27px;display:block;margin-bottom:8px}.tile b{display:block}.tile small{color:var(--muted)}
+.panel{display:none;background:white;border-radius:16px;padding:17px;margin-top:16px;box-shadow:0 3px 12px #1c326010}
+.panel.active{display:block}.back{border:0;background:#eaf0ff;color:var(--blue);padding:9px 13px;border-radius:10px;font-weight:700}
+.note{background:#f5f7ff;border-left:4px solid var(--blue);padding:12px;border-radius:9px;margin:12px 0;line-height:1.55}
+.question{padding:13px 0;border-bottom:1px solid #e8edf5}.question p{font-weight:650;margin:0 0 9px}
+.answer{display:block;width:100%;text-align:left;padding:10px 12px;border:1px solid #dce3ef;border-radius:10px;background:white;margin:7px 0;font:inherit}
+.answer.selected{border-color:var(--blue);background:#edf2ff}.answer:disabled{opacity:1}
+.primary{background:var(--blue);color:white;border:0;border-radius:11px;padding:12px 16px;font:inherit;font-weight:700;margin-top:12px;width:100%}
+.muted{color:var(--muted);font-size:13px}.score{font-size:22px;font-weight:800;color:var(--blue)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header><h1>📘 Study Ayush Yadav</h1><p>सीखें • अभ्यास करें • आगे बढ़ें</p></header>
+<main>
+<div class="welcome"><b>नमस्ते Ayush Yadav! 👋</b><br><span class="muted">कक्षा 8 की पढ़ाई के लिए आपका छोटा learning साथी।</span></div>
+<section id="home">
+<h2>अपना विषय चुनें</h2>
+<div class="grid">
+<button class="tile" onclick="openSection('science')"><span class="emoji">🔬</span><b>Science</b><small>विज्ञान के आसान नोट्स</small></button>
+<button class="tile" onclick="openSection('math')"><span class="emoji">🧮</span><b>Maths</b><small>गणित का अभ्यास</small></button>
+<button class="tile" onclick="openSection('gk')"><span class="emoji">🌍</span><b>General Knowledge</b><small>सामान्य ज्ञान</small></button>
+<button class="tile" onclick="openSection('reason')"><span class="emoji">🧠</span><b>Reasoning</b><small>सोचने की क्षमता</small></button>
+<button class="tile" onclick="openSection('quiz')"><span class="emoji">📝</span><b>Online Quiz</b><small>अपना टेस्ट दें</small></button>
+<button class="tile" onclick="openSection('about')"><span class="emoji">⭐</span><b>ऐप के बारे में</b><small>सीखने की जानकारी</small></button>
+</div>
+</section>
+<section id="content" class="panel"></section>
+<footer>Study Ayush Yadav • शुरुआती संस्करण</footer>
+</main>
+<script>
+const sections={
+science:`<h2>🔬 Science – विज्ञान</h2><div class="note"><b>सूक्ष्मजीव (Microorganisms)</b><br>बहुत छोटे जीव जिन्हें सामान्य आँखों से नहीं देखा जा सकता, सूक्ष्मजीव कहलाते हैं। इन्हें देखने के लिए सूक्ष्मदर्शी का उपयोग किया जाता है।</div><div class="note"><b>सूक्ष्मजीवों के उदाहरण</b><br>बैक्टीरिया, वायरस, कवक और प्रोटोजोआ। कुछ सूक्ष्मजीव उपयोगी होते हैं और कुछ बीमारियाँ फैला सकते हैं।</div><div class="note"><b>याद रखें</b><br>दही जमाने में लैक्टोबैसिलस नामक बैक्टीरिया मदद करता है।</div>`,
+math:`<h2>🧮 Maths – गणित</h2><div class="note"><b>प्रतिशत (Percentage)</b><br>प्रतिशत का अर्थ है प्रति सौ। उदाहरण: 25% = 25/100 = 1/4।</div><div class="note"><b>उदाहरण</b><br>200 का 10% = 200 × 10 ÷ 100 = 20।</div><div class="note"><b>अभ्यास</b><br>150 का 20% निकालने की कोशिश करें। उत्तर: 30।</div>`,
+gk:`<h2>🌍 General Knowledge</h2><div class="note"><b>भारत के बारे में</b><br>राजधानी – नई दिल्ली<br>राष्ट्रीय पशु – बाघ<br>राष्ट्रीय पक्षी – मोर<br>संविधान लागू हुआ – 26 जनवरी 1950।</div><div class="note"><b>याद रखने योग्य</b><br>भारत का राष्ट्रीय गान ‘जन गण मन’ है।</div>`,
+reason:`<h2>🧠 Reasoning – रीजनिंग</h2><div class="note"><b>संख्या श्रृंखला</b><br>2, 4, 6, 8, __<br>हर बार 2 जोड़ा जा रहा है। अगली संख्या 10 होगी।</div><div class="note"><b>अभ्यास</b><br>5, 10, 15, 20, __<br>संकेत: हर बार 5 जोड़ें।</div>`,
+about:`<h2>⭐ Ayush Study App</h2><div class="note">यह ऐप कक्षा 8 के विद्यार्थियों के लिए सीखने का शुरुआती नमूना है। इसमें अभी कुछ उदाहरण नोट्स और एक छोटा क्विज दिया गया है। आगे इसमें अध्यायवार पाठ, और प्रश्न जोड़े जा सकते हैं।</div><p class="muted">यह आधिकारिक UP Board ऐप नहीं है। पढ़ाई के लिए अपनी पाठ्यपुस्तक और शिक्षक के निर्देश भी देखें।</p>`
+};
+function openSection(id){
+ document.getElementById('home').style.display='none';
+ const c=document.getElementById('content');c.classList.add('active');
+ c.innerHTML='<button class="back" onclick="goHome()">← वापस</button>'+ (id==='quiz'?quizHTML():sections[id]);
+}
+function goHome(){document.getElementById('content').classList.remove('active');document.getElementById('home').style.display='block'}
+const questions=[
+ {q:'भारत का संविधान कब लागू हुआ?',a:['15 अगस्त 1947','26 जनवरी 1950','2 अक्टूबर 1950'],correct:1,why:'26 जनवरी 1950 को संविधान लागू हुआ।'},
+ {q:'पौधों में भोजन बनाने की प्रक्रिया क्या कहलाती है?',a:['प्रकाश संश्लेषण','वाष्पीकरण','श्वसन'],correct:0,why:'पौधे प्रकाश की मदद से भोजन बनाते हैं।'},
+ {q:'श्रृंखला पूरी करें: 3, 6, 9, 12, __',a:['14','15','18'],correct:1,why:'हर बार 3 जोड़ा जा रहा है, इसलिए उत्तर 15 है।'},
+ {q:'200 का 10% कितना है?',a:['10','20','30'],correct:1,why:'200 × 10 ÷ 100 = 20।'}
+];
+let answers={};
+function quizHTML(){answers={};return `<h2>📝 छोटा अभ्यास टेस्ट</h2><p class="muted">चार प्रश्नों के उत्तर चुनें और अपना स्कोर देखें।</p><div id="questions">${questions.map((q,i)=>`<div class="question"><p>${i+1}. ${q.q}</p>${q.a.map((a,j)=>`<button class="answer" id="q${i}a${j}" onclick="choose(${i},${j})">${a}</button>`).join('')}</div>`).join('')}</div><button class="primary" onclick="submitQuiz()">रिजल्ट देखें</button><div id="result"></div>`}
+function choose(i,j){answers[i]=j;questions[i].a.forEach((_,k)=>document.getElementById(`q${i}a${k}`).classList.toggle('selected',k===j))}
+function submitQuiz(){let score=0;let out='';questions.forEach((q,i)=>{if(answers[i]===q.correct)score++;out+=`<div class="note"><b>प्रश्न ${i+1}:</b> ${answers[i]===q.correct?'सही उत्तर ✓':'सही उत्तर: '+q.a[q.correct]}<br>${q.why}</div>`});document.getElementById('result').innerHTML=`<p class="score">आपका स्कोर: ${score}/${questions.length}</p>${out}`}
+</script>
+</body>
+</html>
